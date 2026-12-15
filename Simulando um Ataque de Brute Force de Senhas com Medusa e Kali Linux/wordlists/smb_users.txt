@@ -1,0 +1,9 @@
+# Lista de usuários enumerados via SMB (substitua ou ajuste com a saída real do enum4linux)
+msfadmin
+user
+service
+postgres
+sys
+klog
+backup
+nobody

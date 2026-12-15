@@ -1,0 +1,12 @@
+admin
+root
+user
+msfadmin
+postgres
+service
+ftp
+test
+guest
+operator
+backup
+sysadmin

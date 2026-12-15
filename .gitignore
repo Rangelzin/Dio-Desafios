@@ -1,0 +1,14 @@
+# Arquivos locais do enunciado / rascunhos (remova se quiser subir ao GitHub)
+desafio-DIO.html
+
+# Arquivos temporários e do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Logs temporários / brutos (mantenha apenas logs sanitizados se desejar versionar)
+*.tmp
+*.bak
