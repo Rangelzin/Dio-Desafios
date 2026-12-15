@@ -1,6 +1,6 @@
 # Simulação e Auditoria de Autenticação com Kali Linux e Medusa
 
-![Status](https://img.shields.io/badge/Status-Em%20Documenta%C3%A7%C3%A3o-yellow)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen)
 ![Desafio](https://img.shields.io/badge/DIO-Cybersecurity%20Lab-blue)
 ![Ambiente](https://img.shields.io/badge/Lab-VirtualBox%20Host--Only-brightgreen)
 ![Foco](https://img.shields.io/badge/Foco-Auditoria%20%26%20Defesa-informational)
@@ -89,14 +89,19 @@ flowchart LR
 .
 ├── README.md                      # Documentação principal e relatório técnico do desafio de Hardening, Blue Team e detecção
 ├── images/
-│   └── README.md                  # Índice e padronização das capturas de tela (evidências)
+│   ├── README.md                  # Índice e padronização das capturas de tela (evidências)
+│   └── 01..10-*.png               # Evidências visuais de cada fase (rede, Nmap, FTP, DVWA, SMB)
 ├── logs/
-│ 
+│   ├── nmap_scan.txt              # Saída do reconhecimento de portas/serviços (Fase 1)
+│   ├── ftp_medusa.log             # Log da força bruta no FTP (Fase 2)
+│   ├── dvwa_medusa.log            # Log da tentativa no formulário DVWA (Fase 3)
+│   ├── smb_enum.txt               # Saída da enumeração SMB via enum4linux (Fase 4)
+│   └── smb_spraying.log           # Log do Password Spraying SMB (Fase 4)
 └── wordlists/
     ├── README.md                  # Explicação sobre criação e uso das wordlists do lab
     ├── users.txt                  # Lista reduzida de usuários para testes controlados
     ├── passwords.txt              # Lista reduzida de senhas comuns/padrão
-    └── smb_users.txt              # Modelo de lista de usuários enumerados via SMB
+    └── smb_users.txt              # Usuários enumerados via SMB (35 contas) para o Password Spraying
 ```
 
 ---
@@ -329,6 +334,17 @@ medusa -h 192.168.56.101 \
        -O logs/smb_spraying.log
 ```
 
+### Saída Observada
+
+O spraying identificou uma única conta válida reutilizando a senha padrão, com permissão administrativa no compartilhamento `ADMIN$` (log completo em [`logs/smb_spraying.log`](./logs/smb_spraying.log)):
+
+```text
+2026-12-15 16:01:16 ACCOUNT FOUND: [smbnt] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUCCESS (ADMIN$ - Access Allowed)]
+```
+
+- **Credencial validada:** `msfadmin` / `msfadmin`
+- **Impacto observado:** acesso administrativo ao host via SMB sem bloqueio de conta após as tentativas distribuídas entre as 35 contas enumeradas.
+
 ### 4.3 - Validação de Acesso SMB
 
 ```bash
@@ -365,7 +381,7 @@ Além do **Medusa** (ferramenta central do desafio), o projeto contempla ferrame
 
 ## Matriz de Riscos e Medidas de Mitigação
 
-A tabela abaixo resume as vulnerabilidades simuladas e os controles prioritários recomendados. Configurações detalhadas de *hardening* e detecção estão documentadas em [**docs/mitigacoes-e-defesa.md**](./docs/mitigacoes-e-defesa.md).
+A tabela abaixo resume as vulnerabilidades simuladas e os controles prioritários recomendados, servindo como base para o *hardening* e a detecção de cada serviço auditado.
 
 | Vetor / Serviço | Vulnerabilidade Explorada no Lab | Severidade | Mitigações Recomendadas |
 | :--- | :--- | :--- | :--- |
