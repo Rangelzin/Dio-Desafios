@@ -12,3 +12,12 @@ desktop.ini
 # Logs temporários / brutos (mantenha apenas logs sanitizados se desejar versionar)
 *.tmp
 *.bak
+
+# Pastas de cache / build / distribuição
+*/node_modules/
+*/dist/
+*/__pycache__/
+
+# chaves 
+*.pem
+*.key
