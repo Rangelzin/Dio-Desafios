@@ -9,6 +9,9 @@ desktop.ini
 *.swo
 *~
 
+# Arquivos temporarios
+*.pyw
+
 # Logs temporários / brutos (mantenha apenas logs sanitizados se desejar versionar)
 *.tmp
 *.bak
@@ -17,6 +20,12 @@ desktop.ini
 */node_modules/
 */dist/
 */__pycache__/
+**/__pycache__/
+
+# Artefatos das simulações (dados capturados, arquivos de teste e notas)
+**/capturas/
+**/arquivos_teste/
+**/nota_de_resgate.txt
 
 # chaves 
 *.pem
