@@ -1,0 +1,209 @@
+# GuardAI — Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
+
+![Status](https://img.shields.io/badge/Status-Em%20andamento-yellow)
+![Desafio](https://img.shields.io/badge/DIO-Cybersecurity-blue)
+![Harness](https://img.shields.io/badge/Harness-Hermes-informational)
+![Foco](https://img.shields.io/badge/Foco-AppSec%20%26%20SQL%20Injection-critical)
+
+> **Aviso Legal e Uso Ético:** Todos os testes e códigos deste projeto usam **exclusivamente código próprio e ambientes de laboratório locais**, com fins educacionais, como parte do desafio final da DIO. Nunca teste ou explore sistemas sem autorização formal e explícita.
+
+---
+
+## Sumário
+
+1. [Visão Geral](#visão-geral)
+2. [Entregáveis do Desafio](#entregáveis-do-desafio)
+3. [Como o Agente Funciona](#como-o-agente-funciona)
+4. [Estrutura do Repositório](#estrutura-do-repositório)
+5. [Arquivos Criados ou Alterados](#arquivos-criados-ou-alterados)
+6. [Pré-requisitos](#pré-requisitos)
+7. [Como Rodar o Agente no Hermes](#como-rodar-o-agente-no-hermes)
+8. [Roteiro do Laboratório](#roteiro-do-laboratório)
+9. [Melhoria Escolhida](#melhoria-escolhida)
+10. [Evidências](#evidências)
+11. [Lições Aprendidas](#lições-aprendidas)
+12. [Referências](#referências)
+
+---
+
+## Visão Geral
+
+O **GuardAI** é uma especialização do [DIO Agent](https://github.com/digitalinnovationone/dio-agent) voltada para **cibersegurança e análise de vulnerabilidades**.
+
+Em vez de responder diretamente com soluções prontas, o agente foi projetado para atuar como um mentor de segurança: entender o contexto primeiro, avaliar **impacto, probabilidade e severidade** e orientar a correção de forma defensiva.
+
+> Nenhum modelo de IA é treinado neste projeto: o agente aprende e muda de comportamento a partir do que está escrito nos arquivos Markdown (`AGENTS.md`, `agent/persona.md`, `agent/knowledge/` e `skills/`).
+
+### Por que essa especialização?
+
+*(Rascunho)* — Transformar um agente genérico em um mentor estruturado de AppSec permite praticar raciocínio de segurança defensiva, evitando respostas apressadas sem contexto e conectando falhas reais a boas práticas e técnicas conhecidas (como o MITRE ATT&CK).
+
+O README original do DIO Agent foi preservado para consulta em [`docs/dio-agent-original.md`](./docs/dio-agent-original.md).
+
+---
+
+## Entregáveis do Desafio
+
+- [ ] Skill `vulnerability-analysis` com [`SKILL.md`](./skills/vulnerability-analysis/SKILL.md) (incluindo `name` e `description`) e [`README.md`](./skills/vulnerability-analysis/README.md)
+- [ ] Base de conhecimento [`agent/knowledge/security-basics.md`](./agent/knowledge/security-basics.md) (vulnerabilidade, ameaça, risco, tríade CID e boas práticas)
+- [ ] Trecho voltado para segurança em [`agent/persona.md`](./agent/persona.md)
+- [ ] Registro da nova skill na tabela de skills do [`AGENTS.md`](./AGENTS.md)
+- [ ] Código vulnerável em [`lab/vulnerable/app.py`](./lab/vulnerable/app.py)
+- [ ] Código corrigido com consulta parametrizada em [`lab/fixed/app.py`](./lab/fixed/app.py)
+- [ ] Cenário de teste do servidor Ubuntu de laboratório em [`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)
+- [ ] Prints e evidências dos testes em [`evidencias/`](./evidencias/README.md)
+
+---
+
+## Como o Agente Funciona
+
+```mermaid
+flowchart LR
+    H["Harness (Hermes)"] --> A["AGENTS.md"]
+    A --> P["agent/persona.md"]
+    A --> K["agent/knowledge/"]
+    A --> S["skills/*/SKILL.md"]
+```
+
+Ao abrir o harness na raiz deste projeto, ele lê o [`AGENTS.md`](./AGENTS.md), que define o papel do agente, aponta para a persona, a base de conhecimento e a tabela de skills disponíveis.
+
+---
+
+## Estrutura do Repositório
+
+```text
+GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades/
+├── README.md                              Este guia (parcial)
+├── AGENTS.md                              Definição do agente (lida pelo harness) [ALTERAR]
+├── CLAUDE.md                              Atalho para o Claude Code
+├── agent/
+│   ├── persona.md                         Personalidade e tom do agente [ALTERAR]
+│   └── knowledge/
+│       ├── dio-platform.md                Contexto sobre a plataforma DIO
+│       ├── learning-experiences.md        Tipos de experiência educacional da DIO
+│       └── security-basics.md             Fundamentos de segurança [NOVO · 🚧]
+├── skills/
+│   ├── README.md                          Guia sobre como criar skills
+│   ├── ai-builder-path/SKILL.md           Skill original do DIO Agent
+│   ├── explain-concept/SKILL.md           Skill original do DIO Agent
+│   ├── portfolio-review/SKILL.md          Skill original do DIO Agent
+│   ├── study-plan/SKILL.md                Skill original do DIO Agent
+│   ├── unblock-challenge/SKILL.md         Skill original do DIO Agent
+│   ├── web-search/SKILL.md                Skill original do DIO Agent
+│   └── vulnerability-analysis/            Nova skill de segurança [NOVO · 🚧]
+│       ├── SKILL.md                       Roteiro defensivo para o agente [🚧]
+│       └── README.md                      Explicação da skill para pessoas [🚧]
+├── lab/                                   Laboratório local de SQL Injection
+│   ├── README.md                          Instruções e aviso ético do laboratório [NOVO · 🚧]
+│   ├── vulnerable/
+│   │   └── app.py                         Login vulnerável (esboço) [NOVO · 🚧]
+│   └── fixed/
+│       └── app.py                         Login parametrizado (esboço) [NOVO · 🚧]
+├── scenarios/
+│   └── ubuntu-lab-exposto.md              Cenário de servidor Ubuntu exposto [NOVO · 🚧]
+├── evidencias/
+│   └── README.md                          Lista de prints esperados [NOVO · 🚧]
+└── docs/
+    ├── glossary.md                        Glossário de termos do DIO Agent
+    ├── youcom-mcp.md                      Como conectar a busca do You.com
+    └── dio-agent-original.md              README original do DIO Agent
+```
+
+---
+
+## Arquivos Criados ou Alterados
+
+| Arquivo | Tipo | Status |
+| :--- | :--- | :--- |
+| [`skills/vulnerability-analysis/SKILL.md`](./skills/vulnerability-analysis/SKILL.md) | Criado | 🚧 Esboço |
+| [`skills/vulnerability-analysis/README.md`](./skills/vulnerability-analysis/README.md) | Criado | 🚧 Esboço |
+| [`agent/knowledge/security-basics.md`](./agent/knowledge/security-basics.md) | Criado | 🚧 Esboço |
+| [`agent/persona.md`](./agent/persona.md) | Alterado | 🚧 Pendente |
+| [`AGENTS.md`](./AGENTS.md) | Alterado | 🚧 Pendente |
+| [`lab/README.md`](./lab/README.md) | Criado | 🚧 Esboço |
+| [`lab/vulnerable/app.py`](./lab/vulnerable/app.py) | Criado | 🚧 Esboço |
+| [`lab/fixed/app.py`](./lab/fixed/app.py) | Criado | 🚧 Esboço |
+| [`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md) | Criado | 🚧 Esboço |
+| [`evidencias/README.md`](./evidencias/README.md) | Criado | 🚧 Esboço |
+| [`docs/dio-agent-original.md`](./docs/dio-agent-original.md) | Movido | ✅ Concluído |
+
+---
+
+## Pré-requisitos
+
+- **Hermes** instalado conforme a [documentação oficial](https://hermes-agent.nousresearch.com/docs)
+- **Python 3.10+** (para executar os scripts do laboratório local)
+- **Git**
+- **VS Code** (terminal integrado recomendado)
+
+---
+
+## Como Rodar o Agente no Hermes
+
+1. Abra o terminal do VS Code na raiz do repositório `dio-desafios`.
+2. Navegue até a pasta deste projeto (onde está o arquivo `AGENTS.md`):
+
+```bash
+cd ".\GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades"
+```
+
+3. Inicie o Hermes dentro dessa pasta:
+
+```bash
+hermes
+```
+
+> **⚠️ Atenção:** Sempre rode o `hermes` em um terminal aberto **nesta pasta**. Se ele for executado fora dela, não encontrará o `AGENTS.md`, a persona, a base de conhecimento nem as skills do projeto.
+
+---
+
+## Roteiro do Laboratório
+
+1. **Preparar o ambiente** — instalar o Hermes e organizar a estrutura base do DIO Agent neste diretório. *(🚧 Em andamento)*
+2. **Testar com código vulnerável** — implementar `lab/vulnerable/app.py` e pedir ao agente (como especialista em AppSec) que identifique a falha, explique a exploração, cite a técnica do **MITRE ATT&CK** e reescreva o código. *(🚧 Pendente)*
+3. **Corrigir e validar** — aplicar a consulta parametrizada em `lab/fixed/app.py` e pedir uma nova varredura para confirmar a mitigação do SQL Injection. *(🚧 Pendente)*
+4. **Ensinar a habilidade** — finalizar `skills/vulnerability-analysis/`, `agent/knowledge/security-basics.md`, o trecho em `agent/persona.md` e o registro no `AGENTS.md`. *(🚧 Pendente)*
+5. **Conversar com o agente** — testar o cenário do servidor Ubuntu de laboratório exposto na internet ([`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)) e verificar se o agente pergunta o contexto antes de sugerir qualquer comando. *(🚧 Pendente)*
+
+---
+
+## Melhoria Escolhida
+
+**A definir.**
+
+Opções sugeridas pelo desafio em avaliação:
+
+- Skill de testes de segurança
+- Skill que monta uma trilha de estudos em cibersegurança
+- Testar a skill com outros cenários (configuração insegura ou infraestrutura)
+- Padronizar sempre o formato da análise (impacto, probabilidade e severidade)
+- Integrar a revisão ao fluxo de desenvolvimento (DevSecOps)
+
+---
+
+## Evidências
+
+Os prints serão salvos na pasta [`evidencias/`](./evidencias/README.md):
+
+- [ ] `01-analise-app-vulneravel.png` — análise do código vulnerável
+- [ ] `02-reescrita-parametrizada.png` — orientação e reescrita parametrizada
+- [ ] `03-nova-varredura-mitigado.png` — nova varredura confirmando mitigação
+- [ ] `04-perguntas-de-contexto-ubuntu.png` — perguntas de contexto no cenário Ubuntu
+- [ ] `05-comparacao-chat-generico.png` *(opcional)* — comparação com um chat genérico
+
+---
+
+## Lições Aprendidas
+
+A preencher ao final.
+
+---
+
+## Referências
+
+- [Repositório base — DIO Agent](https://github.com/digitalinnovationone/dio-agent)
+- [Documentação do Hermes](https://hermes-agent.nousresearch.com/docs)
+- [OWASP — SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection)
+- [OWASP Top 10 — Injection](https://owasp.org/www-project-top-ten/)
+- [OWASP — Query Parameterization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html)
+- [MITRE ATT&CK — T1190: Exploit Public-Facing Application](https://attack.mitre.org/techniques/T1190/)

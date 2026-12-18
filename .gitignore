@@ -30,3 +30,8 @@ desktop.ini
 # chaves 
 *.pem
 *.key
+
+# Bancos de dados locais do laboratório
+*.db
+*.sqlite
+*.sqlite3
