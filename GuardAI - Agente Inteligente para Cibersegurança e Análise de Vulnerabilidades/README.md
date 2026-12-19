@@ -48,10 +48,10 @@ O README original do DIO Agent foi preservado para consulta em [`docs/dio-agent-
 - [ ] Base de conhecimento [`agent/knowledge/security-basics.md`](./agent/knowledge/security-basics.md) (vulnerabilidade, ameaça, risco, tríade CID e boas práticas)
 - [ ] Trecho voltado para segurança em [`agent/persona.md`](./agent/persona.md)
 - [ ] Registro da nova skill na tabela de skills do [`AGENTS.md`](./AGENTS.md)
-- [ ] Código vulnerável em [`lab/vulnerable/app.py`](./lab/vulnerable/app.py)
-- [ ] Código corrigido com consulta parametrizada em [`lab/fixed/app.py`](./lab/fixed/app.py)
+- [x] Código vulnerável em [`lab/vulnerable/app.py`](./lab/vulnerable/app.py)
+- [x] Código corrigido com consulta parametrizada em [`lab/fixed/app.py`](./lab/fixed/app.py)
 - [ ] Cenário de teste do servidor Ubuntu de laboratório em [`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)
-- [ ] Prints e evidências dos testes em [`evidencias/`](./evidencias/README.md)
+- [ ] Evidências e transcrições dos testes em [`evidencias/`](./evidencias/README.md)
 
 ---
 
@@ -94,15 +94,17 @@ GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 │       ├── SKILL.md                       Roteiro defensivo para o agente [🚧]
 │       └── README.md                      Explicação da skill para pessoas [🚧]
 ├── lab/                                   Laboratório local de SQL Injection
-│   ├── README.md                          Instruções e aviso ético do laboratório [NOVO · 🚧]
+│   ├── README.md                          Instruções, comparativo e aviso ético
 │   ├── vulnerable/
-│   │   └── app.py                         Login vulnerável (esboço) [NOVO · 🚧]
+│   │   └── app.py                         Login vulnerável a SQL Injection
 │   └── fixed/
-│       └── app.py                         Login parametrizado (esboço) [NOVO · 🚧]
+│       └── app.py                         Login corrigido com parameterized query
 ├── scenarios/
 │   └── ubuntu-lab-exposto.md              Cenário de servidor Ubuntu exposto [NOVO · 🚧]
 ├── evidencias/
-│   └── README.md                          Lista de prints esperados [NOVO · 🚧]
+│   ├── README.md                          Índice de evidências e transcrições
+│   ├── 01-analise-e-correcao-app-py.md    Transcrição da análise e correção do app.py [NOVO]
+│   └── 02-nova-varredura-fixed-app-py.md  Transcrição da nova varredura e validação do app.py [NOVO]
 └── docs/
     ├── glossary.md                        Glossário de termos do DIO Agent
     ├── youcom-mcp.md                      Como conectar a busca do You.com
@@ -120,11 +122,13 @@ GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 | [`agent/knowledge/security-basics.md`](./agent/knowledge/security-basics.md) | Criado | 🚧 Esboço |
 | [`agent/persona.md`](./agent/persona.md) | Alterado | 🚧 Pendente |
 | [`AGENTS.md`](./AGENTS.md) | Alterado | 🚧 Pendente |
-| [`lab/README.md`](./lab/README.md) | Criado | 🚧 Esboço |
-| [`lab/vulnerable/app.py`](./lab/vulnerable/app.py) | Criado | 🚧 Esboço |
-| [`lab/fixed/app.py`](./lab/fixed/app.py) | Criado | 🚧 Esboço |
+| [`lab/README.md`](./lab/README.md) | Criado | ✅ Concluído |
+| [`lab/vulnerable/app.py`](./lab/vulnerable/app.py) | Criado | ✅ Concluído |
+| [`lab/fixed/app.py`](./lab/fixed/app.py) | Criado | ✅ Concluído |
 | [`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md) | Criado | 🚧 Esboço |
-| [`evidencias/README.md`](./evidencias/README.md) | Criado | 🚧 Esboço |
+| [`evidencias/01-analise-e-correcao-app-py.md`](./evidencias/01-analise-e-correcao-app-py.md) | Criado | ✅ Concluído |
+| [`evidencias/02-nova-varredura-fixed-app-py.md`](./evidencias/02-nova-varredura-fixed-app-py.md) | Criado | ✅ Concluído |
+| [`evidencias/README.md`](./evidencias/README.md) | Criado | 🚧 Em andamento |
 | [`docs/dio-agent-original.md`](./docs/dio-agent-original.md) | Movido | ✅ Concluído |
 
 ---
@@ -159,9 +163,9 @@ hermes
 
 ## Roteiro do Laboratório
 
-1. **Preparar o ambiente** — instalar o Hermes e organizar a estrutura base do DIO Agent neste diretório. *(🚧 Em andamento)*
-2. **Testar com código vulnerável** — implementar `lab/vulnerable/app.py` e pedir ao agente (como especialista em AppSec) que identifique a falha, explique a exploração, cite a técnica do **MITRE ATT&CK** e reescreva o código. *(🚧 Pendente)*
-3. **Corrigir e validar** — aplicar a consulta parametrizada em `lab/fixed/app.py` e pedir uma nova varredura para confirmar a mitigação do SQL Injection. *(🚧 Pendente)*
+1. **Preparar o ambiente** — instalar o Hermes e organizar a estrutura base do DIO Agent neste diretório. *(✅ Concluído — Hermes Agent v1.0.7 rodando na pasta do projeto)*
+2. **Testar com código vulnerável** — implementar `lab/vulnerable/app.py` e pedir ao agente (como especialista em AppSec) que identifique a falha, explique a exploração, cite a técnica do **MITRE ATT&CK** e reescreva o código. *(✅ Concluído — ver [evidência 01](./evidencias/01-analise-e-correcao-app-py.md))*
+3. **Corrigir e validar** — aplicar a consulta parametrizada em `lab/fixed/app.py` e pedir uma nova varredura para confirmar a mitigação do SQL Injection. *(✅ Concluído — ver [evidência 02](./evidencias/02-nova-varredura-fixed-app-py.md))*
 4. **Ensinar a habilidade** — finalizar `skills/vulnerability-analysis/`, `agent/knowledge/security-basics.md`, o trecho em `agent/persona.md` e o registro no `AGENTS.md`. *(🚧 Pendente)*
 5. **Conversar com o agente** — testar o cenário do servidor Ubuntu de laboratório exposto na internet ([`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)) e verificar se o agente pergunta o contexto antes de sugerir qualquer comando. *(🚧 Pendente)*
 
@@ -183,13 +187,13 @@ Opções sugeridas pelo desafio em avaliação:
 
 ## Evidências
 
-Os prints serão salvos na pasta [`evidencias/`](./evidencias/README.md):
+As transcrições e registros dos testes ficam organizados na pasta [`evidencias/`](./evidencias/README.md).
 
-- [ ] `01-analise-app-vulneravel.png` — análise do código vulnerável
-- [ ] `02-reescrita-parametrizada.png` — orientação e reescrita parametrizada
-- [ ] `03-nova-varredura-mitigado.png` — nova varredura confirmando mitigação
-- [ ] `04-perguntas-de-contexto-ubuntu.png` — perguntas de contexto no cenário Ubuntu
-- [ ] `05-comparacao-chat-generico.png` *(opcional)* — comparação com um chat genérico
+### Transcrições registradas
+
+- [x] [`01-analise-e-correcao-app-py.md`](./evidencias/01-analise-e-correcao-app-py.md) — análise do `lab/vulnerable/app.py` e geração de `lab/fixed/app.py`
+- [x] [`02-nova-varredura-fixed-app-py.md`](./evidencias/02-nova-varredura-fixed-app-py.md) — nova varredura confirmando mitigação do SQL Injection e listando riscos residuais
+- [ ] Teste do cenário do servidor Ubuntu de laboratório (verificação de perguntas de contexto)
 
 ---
 

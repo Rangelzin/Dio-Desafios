@@ -1,13 +1,14 @@
 # Evidências
 
-Prints e registros dos testes realizados com o GuardAI durante o desafio.
+Transcrições e registros dos testes realizados com o GuardAI durante o desafio.
 
-> 🚧 Em construção — as capturas serão adicionadas após a execução dos testes no Hermes.
+> 🚧 Em andamento — evidências dos Passos 2 e 3 registradas; etapa do cenário Ubuntu pendente.
 
-## Prints esperados
+## Transcrições registradas
 
-- [ ] `01-analise-app-vulneravel.png` — análise do `lab/vulnerable/app.py` (falha, exploração e técnica MITRE ATT&CK)
-- [ ] `02-reescrita-parametrizada.png` — orientação de correção e reescrita parametrizada
-- [ ] `03-nova-varredura-mitigado.png` — nova varredura confirmando mitigação do SQL Injection
-- [ ] `04-perguntas-de-contexto-ubuntu.png` — agente perguntando contexto no cenário do servidor Ubuntu de laboratório
-- [ ] `05-comparacao-chat-generico.png` *(opcional)* — comparação com a mesma pergunta em um chat genérico
+- [x] [`01-analise-e-correcao-app-py.md`](./01-analise-e-correcao-app-py.md) — análise do `lab/vulnerable/app.py` (SQLi, exploração, MITRE ATT&CK T1190) e reescrita em `lab/fixed/app.py`
+- [x] [`02-nova-varredura-fixed-app-py.md`](./02-nova-varredura-fixed-app-py.md) — nova varredura em `lab/fixed/app.py` confirmando mitigação do SQL Injection e apontando riscos residuais
+
+## Próximos registros previstos
+
+- [ ] Teste do cenário do servidor Ubuntu de laboratório (verificação de perguntas de contexto)
