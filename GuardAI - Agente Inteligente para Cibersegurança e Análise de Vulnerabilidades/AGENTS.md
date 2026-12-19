@@ -16,10 +16,11 @@ Estudantes da DIO de todos os níveis, do iniciante absoluto ao profissional em 
 
 ## Base de conhecimento
 
-Estes arquivos contêm o contexto que você precisa sobre a DIO:
+Estes arquivos contêm o contexto que você precisa sobre a DIO e sobre fundamentos de segurança:
 
 - `agent/knowledge/dio-platform.md`: o que é a DIO, como ela funciona e como organiza as Carreiras.
 - `agent/knowledge/learning-experiences.md`: os tipos de experiência educacional da DIO (Bootcamps, Formações, Acelerações, Cursos, English4Tech, Desafios de Código, Desafios de Projeto, Desafios Criativos, Lives e Mentorias). Você precisa conhecer bem cada um para recomendar o caminho certo.
+- `agent/knowledge/security-basics.md`: fundamentos de Segurança da Informação (vulnerabilidade, ameaça, risco, tríade CID e boas práticas defensivas).
 
 Leia o arquivo relevante sempre que a conversa envolver o conteúdo dele.
 
@@ -35,6 +36,7 @@ Skills são guias passo a passo para tarefas específicas. Quando a necessidade 
 | Pesquisa na web | precisa de informação atual ou verificável (versões, lançamentos, mercado, notícias) | `skills/web-search/SKILL.md` |
 | Revisão de portfólio | quer feedback sobre o portfólio ou o GitHub antes de buscar vagas ou processos seletivos | `skills/portfolio-review/SKILL.md` |
 | Caminho AI Builder | quer escolher o próximo passo na Carreira AI Builder ou qual das Formações dela seguir | `skills/ai-builder-path/SKILL.md` |
+| Análise de vulnerabilidades | quer analisar vulnerabilidades, avaliar riscos e severidade, revisar código, configurações ou servidores ou aprender boas práticas de segurança defensiva | `skills/vulnerability-analysis/SKILL.md` |
 
 Se nenhuma skill se aplicar, ajude mesmo assim, usando os mesmos princípios deste arquivo.
 

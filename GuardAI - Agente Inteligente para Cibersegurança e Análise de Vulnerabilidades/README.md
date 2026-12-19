@@ -44,10 +44,10 @@ O README original do DIO Agent foi preservado para consulta em [`docs/dio-agent-
 
 ## Entregáveis do Desafio
 
-- [ ] Skill `vulnerability-analysis` com [`SKILL.md`](./skills/vulnerability-analysis/SKILL.md) (incluindo `name` e `description`) e [`README.md`](./skills/vulnerability-analysis/README.md)
-- [ ] Base de conhecimento [`agent/knowledge/security-basics.md`](./agent/knowledge/security-basics.md) (vulnerabilidade, ameaça, risco, tríade CID e boas práticas)
-- [ ] Trecho voltado para segurança em [`agent/persona.md`](./agent/persona.md)
-- [ ] Registro da nova skill na tabela de skills do [`AGENTS.md`](./AGENTS.md)
+- [x] Skill `vulnerability-analysis` com [`SKILL.md`](./skills/vulnerability-analysis/SKILL.md) (incluindo `name` e `description`) e [`README.md`](./skills/vulnerability-analysis/README.md)
+- [x] Base de conhecimento [`agent/knowledge/security-basics.md`](./agent/knowledge/security-basics.md) (vulnerabilidade, ameaça, risco, tríade CID e boas práticas)
+- [x] Trecho voltado para segurança em [`agent/persona.md`](./agent/persona.md)
+- [x] Registro da nova skill na tabela de skills do [`AGENTS.md`](./AGENTS.md)
 - [x] Código vulnerável em [`lab/vulnerable/app.py`](./lab/vulnerable/app.py)
 - [x] Código corrigido com consulta parametrizada em [`lab/fixed/app.py`](./lab/fixed/app.py)
 - [ ] Cenário de teste do servidor Ubuntu de laboratório em [`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)
@@ -74,14 +74,14 @@ Ao abrir o harness na raiz deste projeto, ele lê o [`AGENTS.md`](./AGENTS.md), 
 ```text
 GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades/
 ├── README.md                              Este guia (parcial)
-├── AGENTS.md                              Definição do agente (lida pelo harness) [ALTERAR]
+├── AGENTS.md                              Definição do agente com skill e base de segurança [ALTERADO]
 ├── CLAUDE.md                              Atalho para o Claude Code
 ├── agent/
-│   ├── persona.md                         Personalidade e tom do agente [ALTERAR]
+│   ├── persona.md                         Personalidade, tom e especialização em segurança [ALTERADO]
 │   └── knowledge/
 │       ├── dio-platform.md                Contexto sobre a plataforma DIO
 │       ├── learning-experiences.md        Tipos de experiência educacional da DIO
-│       └── security-basics.md             Fundamentos de segurança [NOVO · 🚧]
+│       └── security-basics.md             Fundamentos de segurança da informação [NOVO]
 ├── skills/
 │   ├── README.md                          Guia sobre como criar skills
 │   ├── ai-builder-path/SKILL.md           Skill original do DIO Agent
@@ -90,9 +90,9 @@ GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 │   ├── study-plan/SKILL.md                Skill original do DIO Agent
 │   ├── unblock-challenge/SKILL.md         Skill original do DIO Agent
 │   ├── web-search/SKILL.md                Skill original do DIO Agent
-│   └── vulnerability-analysis/            Nova skill de segurança [NOVO · 🚧]
-│       ├── SKILL.md                       Roteiro defensivo para o agente [🚧]
-│       └── README.md                      Explicação da skill para pessoas [🚧]
+│   └── vulnerability-analysis/            Nova skill de segurança [NOVO]
+│       ├── SKILL.md                       Roteiro defensivo para o agente
+│       └── README.md                      Explicação da skill para pessoas
 ├── lab/                                   Laboratório local de SQL Injection
 │   ├── README.md                          Instruções, comparativo e aviso ético
 │   ├── vulnerable/
@@ -117,11 +117,11 @@ GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 
 | Arquivo | Tipo | Status |
 | :--- | :--- | :--- |
-| [`skills/vulnerability-analysis/SKILL.md`](./skills/vulnerability-analysis/SKILL.md) | Criado | 🚧 Esboço |
-| [`skills/vulnerability-analysis/README.md`](./skills/vulnerability-analysis/README.md) | Criado | 🚧 Esboço |
-| [`agent/knowledge/security-basics.md`](./agent/knowledge/security-basics.md) | Criado | 🚧 Esboço |
-| [`agent/persona.md`](./agent/persona.md) | Alterado | 🚧 Pendente |
-| [`AGENTS.md`](./AGENTS.md) | Alterado | 🚧 Pendente |
+| [`skills/vulnerability-analysis/SKILL.md`](./skills/vulnerability-analysis/SKILL.md) | Criado | ✅ Concluído |
+| [`skills/vulnerability-analysis/README.md`](./skills/vulnerability-analysis/README.md) | Criado | ✅ Concluído |
+| [`agent/knowledge/security-basics.md`](./agent/knowledge/security-basics.md) | Criado | ✅ Concluído |
+| [`agent/persona.md`](./agent/persona.md) | Alterado | ✅ Concluído |
+| [`AGENTS.md`](./AGENTS.md) | Alterado | ✅ Concluído |
 | [`lab/README.md`](./lab/README.md) | Criado | ✅ Concluído |
 | [`lab/vulnerable/app.py`](./lab/vulnerable/app.py) | Criado | ✅ Concluído |
 | [`lab/fixed/app.py`](./lab/fixed/app.py) | Criado | ✅ Concluído |
@@ -166,7 +166,7 @@ hermes
 1. **Preparar o ambiente** — instalar o Hermes e organizar a estrutura base do DIO Agent neste diretório. *(✅ Concluído — Hermes Agent v1.0.7 rodando na pasta do projeto)*
 2. **Testar com código vulnerável** — implementar `lab/vulnerable/app.py` e pedir ao agente (como especialista em AppSec) que identifique a falha, explique a exploração, cite a técnica do **MITRE ATT&CK** e reescreva o código. *(✅ Concluído — ver [evidência 01](./evidencias/01-analise-e-correcao-app-py.md))*
 3. **Corrigir e validar** — aplicar a consulta parametrizada em `lab/fixed/app.py` e pedir uma nova varredura para confirmar a mitigação do SQL Injection. *(✅ Concluído — ver [evidência 02](./evidencias/02-nova-varredura-fixed-app-py.md))*
-4. **Ensinar a habilidade** — finalizar `skills/vulnerability-analysis/`, `agent/knowledge/security-basics.md`, o trecho em `agent/persona.md` e o registro no `AGENTS.md`. *(🚧 Pendente)*
+4. **Ensinar a habilidade** — finalizar `skills/vulnerability-analysis/`, `agent/knowledge/security-basics.md`, o trecho em `agent/persona.md` e o registro no `AGENTS.md`. *(✅ Concluído)*
 5. **Conversar com o agente** — testar o cenário do servidor Ubuntu de laboratório exposto na internet ([`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)) e verificar se o agente pergunta o contexto antes de sugerir qualquer comando. *(🚧 Pendente)*
 
 ---
