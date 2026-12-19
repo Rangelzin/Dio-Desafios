@@ -1,9 +1,9 @@
-"""Laboratório GuardAI — versão vulnerável (esboço).
+"""Laboratório GuardAI — versão vulnerável.
 
 Objetivo: simular um login com SQL montado por concatenação de strings
-usando SQLite em memória, apenas para fins educacionais e teste local.
+usando SQLite local, apenas para fins educacionais e análise estática.
 
-Status: em construção — será preenchido na próxima fase.
+Aviso: código intencionalmente vulnerável a SQL Injection (uso em laboratório).
 """
 import sqlite3
 

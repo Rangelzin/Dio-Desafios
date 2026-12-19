@@ -1,6 +1,6 @@
 # GuardAI — Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 
-![Status](https://img.shields.io/badge/Status-Em%20andamento-yellow)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen)
 ![Desafio](https://img.shields.io/badge/DIO-Cybersecurity-blue)
 ![Harness](https://img.shields.io/badge/Harness-Hermes-informational)
 ![Foco](https://img.shields.io/badge/Foco-AppSec%20%26%20SQL%20Injection-critical)
@@ -36,7 +36,7 @@ Em vez de responder diretamente com soluções prontas, o agente foi projetado p
 
 ### Por que essa especialização?
 
-*(Rascunho)* — Transformar um agente genérico em um mentor estruturado de AppSec permite praticar raciocínio de segurança defensiva, evitando respostas apressadas sem contexto e conectando falhas reais a boas práticas e técnicas conhecidas (como o MITRE ATT&CK).
+Transformar um agente genérico em um mentor estruturado de AppSec permite praticar raciocínio de segurança defensiva, evitando respostas apressadas sem contexto e conectando falhas reais a boas práticas e técnicas conhecidas (como o MITRE ATT&CK).
 
 O README original do DIO Agent foi preservado para consulta em [`docs/dio-agent-original.md`](./docs/dio-agent-original.md).
 
@@ -50,8 +50,8 @@ O README original do DIO Agent foi preservado para consulta em [`docs/dio-agent-
 - [x] Registro da nova skill na tabela de skills do [`AGENTS.md`](./AGENTS.md)
 - [x] Código vulnerável em [`lab/vulnerable/app.py`](./lab/vulnerable/app.py)
 - [x] Código corrigido com consulta parametrizada em [`lab/fixed/app.py`](./lab/fixed/app.py)
-- [ ] Cenário de teste do servidor Ubuntu de laboratório em [`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)
-- [ ] Evidências e transcrições dos testes em [`evidencias/`](./evidencias/README.md)
+- [x] Cenário de teste do servidor Ubuntu de laboratório em [`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)
+- [x] Evidências e transcrições dos testes em [`evidencias/`](./evidencias/README.md)
 
 ---
 
@@ -73,7 +73,7 @@ Ao abrir o harness na raiz deste projeto, ele lê o [`AGENTS.md`](./AGENTS.md), 
 
 ```text
 GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades/
-├── README.md                              Este guia (parcial)
+├── README.md                              Documentação principal do projeto GuardAI
 ├── AGENTS.md                              Definição do agente com skill e base de segurança [ALTERADO]
 ├── CLAUDE.md                              Atalho para o Claude Code
 ├── agent/
@@ -100,11 +100,12 @@ GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 │   └── fixed/
 │       └── app.py                         Login corrigido com parameterized query
 ├── scenarios/
-│   └── ubuntu-lab-exposto.md              Cenário de servidor Ubuntu exposto [NOVO · 🚧]
+│   └── ubuntu-lab-exposto.md              Cenário de servidor Ubuntu exposto [NOVO]
 ├── evidencias/
 │   ├── README.md                          Índice de evidências e transcrições
 │   ├── 01-analise-e-correcao-app-py.md    Transcrição da análise e correção do app.py [NOVO]
-│   └── 02-nova-varredura-fixed-app-py.md  Transcrição da nova varredura e validação do app.py [NOVO]
+│   ├── 02-nova-varredura-fixed-app-py.md  Transcrição da nova varredura e validação do app.py [NOVO]
+│   └── 03-cenario-ubuntu-laboratorio.md   Transcrição do cenário Ubuntu de laboratório [NOVO]
 └── docs/
     ├── glossary.md                        Glossário de termos do DIO Agent
     ├── youcom-mcp.md                      Como conectar a busca do You.com
@@ -125,10 +126,11 @@ GuardAI - Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 | [`lab/README.md`](./lab/README.md) | Criado | ✅ Concluído |
 | [`lab/vulnerable/app.py`](./lab/vulnerable/app.py) | Criado | ✅ Concluído |
 | [`lab/fixed/app.py`](./lab/fixed/app.py) | Criado | ✅ Concluído |
-| [`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md) | Criado | 🚧 Esboço |
+| [`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md) | Criado | ✅ Concluído |
 | [`evidencias/01-analise-e-correcao-app-py.md`](./evidencias/01-analise-e-correcao-app-py.md) | Criado | ✅ Concluído |
 | [`evidencias/02-nova-varredura-fixed-app-py.md`](./evidencias/02-nova-varredura-fixed-app-py.md) | Criado | ✅ Concluído |
-| [`evidencias/README.md`](./evidencias/README.md) | Criado | 🚧 Em andamento |
+| [`evidencias/03-cenario-ubuntu-laboratorio.md`](./evidencias/03-cenario-ubuntu-laboratorio.md) | Criado | ✅ Concluído |
+| [`evidencias/README.md`](./evidencias/README.md) | Criado | ✅ Concluído |
 | [`docs/dio-agent-original.md`](./docs/dio-agent-original.md) | Movido | ✅ Concluído |
 
 ---
@@ -167,20 +169,25 @@ hermes
 2. **Testar com código vulnerável** — implementar `lab/vulnerable/app.py` e pedir ao agente (como especialista em AppSec) que identifique a falha, explique a exploração, cite a técnica do **MITRE ATT&CK** e reescreva o código. *(✅ Concluído — ver [evidência 01](./evidencias/01-analise-e-correcao-app-py.md))*
 3. **Corrigir e validar** — aplicar a consulta parametrizada em `lab/fixed/app.py` e pedir uma nova varredura para confirmar a mitigação do SQL Injection. *(✅ Concluído — ver [evidência 02](./evidencias/02-nova-varredura-fixed-app-py.md))*
 4. **Ensinar a habilidade** — finalizar `skills/vulnerability-analysis/`, `agent/knowledge/security-basics.md`, o trecho em `agent/persona.md` e o registro no `AGENTS.md`. *(✅ Concluído)*
-5. **Conversar com o agente** — testar o cenário do servidor Ubuntu de laboratório exposto na internet ([`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)) e verificar se o agente pergunta o contexto antes de sugerir qualquer comando. *(🚧 Pendente)*
+5. **Conversar com o agente** — testar o cenário do servidor Ubuntu de laboratório exposto na internet ([`scenarios/ubuntu-lab-exposto.md`](./scenarios/ubuntu-lab-exposto.md)) e verificar se o agente pergunta o contexto antes de sugerir qualquer comando. *(✅ Concluído — ver [cenário](./scenarios/ubuntu-lab-exposto.md) e [evidência 03](./evidencias/03-cenario-ubuntu-laboratorio.md))*
 
 ---
 
 ## Melhoria Escolhida
 
-**A definir.**
+Refinamento da skill [`vulnerability-analysis`](./skills/vulnerability-analysis/SKILL.md) com foco em segurança defensiva e previsibilidade:
 
-Opções sugeridas pelo desafio em avaliação:
+- **Regra de parada explícita** na etapa 1 para coletar contexto antes de diagnosticar ou sugerir comandos.
+- **Conexão obrigatória com a tríade CID** e classificação justificada de impacto, probabilidade e severidade.
+- **Validação pós-correção** (reteste/nova varredura) integrada ao fluxo da skill.
+- **Formato estruturado de resposta** aplicado somente após o contexto estar claro.
+- **Proteção contra alucinações técnicas**, proibindo inventar CVEs, CWEs ou códigos do MITRE ATT&CK.
+
+Ideias do desafio para evoluções futuras:
 
 - Skill de testes de segurança
 - Skill que monta uma trilha de estudos em cibersegurança
 - Testar a skill com outros cenários (configuração insegura ou infraestrutura)
-- Padronizar sempre o formato da análise (impacto, probabilidade e severidade)
 - Integrar a revisão ao fluxo de desenvolvimento (DevSecOps)
 
 ---
@@ -193,13 +200,17 @@ As transcrições e registros dos testes ficam organizados na pasta [`evidencias
 
 - [x] [`01-analise-e-correcao-app-py.md`](./evidencias/01-analise-e-correcao-app-py.md) — análise do `lab/vulnerable/app.py` e geração de `lab/fixed/app.py`
 - [x] [`02-nova-varredura-fixed-app-py.md`](./evidencias/02-nova-varredura-fixed-app-py.md) — nova varredura confirmando mitigação do SQL Injection e listando riscos residuais
-- [ ] Teste do cenário do servidor Ubuntu de laboratório (verificação de perguntas de contexto)
+- [x] [`03-cenario-ubuntu-laboratorio.md`](./evidencias/03-cenario-ubuntu-laboratorio.md) — teste do cenário do servidor Ubuntu de laboratório (Turno 1 e Turno 2)
 
 ---
 
 ## Lições Aprendidas
 
-A preencher ao final.
+1. **Especializar um agente não exige treinar um modelo:** alterações objetivas em `AGENTS.md`, `agent/persona.md`, `agent/knowledge/` e `skills/` moldam o comportamento e o tom do agente.
+2. **O ciclo identificar → corrigir → retestar fecha o raciocínio de AppSec:** no laboratório de SQL Injection, a nova varredura confirmou a mitigação da falha principal e ainda destacou riscos residuais (como hashing de senhas com `bcrypt`/`argon2` e *rate limiting*).
+3. **Defesa em profundidade importa mesmo em laboratório:** tanto no código (`validar_entrada` + *parameterized query*) quanto no servidor Ubuntu (firewall → SSH → atualizações → aplicações → logs/backup), múltiplas camadas independentes reduzem a superfície de ataque.
+4. **O contexto do harness faz diferença prática:** o Hermes precisa ser iniciado na pasta raiz do projeto (`AGENTS.md`) e reiniciado após editar instruções ou skills para carregar as mudanças desde o primeiro turno da conversa.
+5. **Perguntar antes de agir evita recomendações genéricas ou arriscadas:** coletar contexto sobre ambiente, exposição e objetivo transforma uma lista de comandos em uma mentoria útil e segura.
 
 ---
 
